@@ -1,0 +1,591 @@
+{
+  "profile": {
+    "name": "Nimish Bagwale",
+    "role": "AI/ML engineer",
+    "email": "nimishbagwale@gmail.com",
+    "location": "Faridabad, India",
+    "status": "Open to AI/ML roles and internships",
+    "resume": "/resumes/nimish-bagwale-resume-aiml.pdf",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/nimish-bagwale-554676286"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/nimishbagwale"
+      },
+      {
+        "label": "LeetCode",
+        "href": "https://leetcode.com/u/aWHmiy9Eym/"
+      },
+      {
+        "label": "HackerRank",
+        "href": "https://www.hackerrank.com/profile/nimishbagwale"
+      }
+    ]
+  },
+  "hero": {
+    "headline": "Chasing what's new in AI, and turning it into working tools.",
+    "lead": "Computer vision, LLM agents and models that run in the browser. Final-year computer science student at JUET, building a new prototype every few weeks.",
+    "boxes": [
+      {
+        "label": "face",
+        "score": 0.99,
+        "x": 28.5,
+        "y": 12,
+        "w": 29.5,
+        "h": 38
+      },
+      {
+        "label": "hand",
+        "score": 0.97,
+        "x": 6,
+        "y": 73,
+        "w": 26,
+        "h": 27
+      },
+      {
+        "label": "hand",
+        "score": 0.96,
+        "x": 47.5,
+        "y": 70,
+        "w": 37,
+        "h": 30
+      }
+    ],
+    "cutBoxes": [
+      {
+        "label": "face",
+        "score": 0.99,
+        "x": 29.0,
+        "y": 1.7,
+        "w": 30.6,
+        "h": 41.5
+      },
+      {
+        "label": "hand",
+        "score": 0.97,
+        "x": 5.0,
+        "y": 66.6,
+        "w": 27.0,
+        "h": 29.6
+      },
+      {
+        "label": "hand",
+        "score": 0.96,
+        "x": 48.4,
+        "y": 64.3,
+        "w": 38.5,
+        "h": 33.0
+      }
+    ]
+  },
+  "about": {
+    "statement": "Final-year B.Tech student in Computer Science at JUET, Guna, working in computer vision and LLM agents. Experience converting segmentation models (SAM, SAM3, Grounding DINO, MobileSAM) to run in the browser with ONNX Runtime Web. Builds self-initiated R&D projects, from multi-agent systems to gesture control, and develops each into a working tool.",
+    "facts": [
+      {
+        "title": "Right now",
+        "text": "Final-year B.Tech in Computer Science at JUET, Guna"
+      },
+      {
+        "title": "Looking for",
+        "text": "AI/ML engineering roles and R&D teams that ship"
+      },
+      {
+        "title": "Strongest at",
+        "text": "Computer vision, LLM agents and getting models to run anywhere"
+      },
+      {
+        "title": "Speaks",
+        "text": "Hindi, English and Japanese"
+      }
+    ]
+  },
+  "ship": {
+    "title": "How I move fast",
+    "cards": [
+      {
+        "title": "Try the new thing first",
+        "text": "When a model or paper drops, I run it that week. I learn what it can and can't do by building with it, not by reading about it."
+      },
+      {
+        "title": "Make it run anywhere",
+        "text": "At GJ Map Solutions I got SAM, SAM3, Grounding DINO and MobileSAM running entirely in the browser, so using them doesn't need a GPU server."
+      },
+      {
+        "title": "Start small, then keep going",
+        "text": "Flare, Gestura, Axon, a seven-agent research assistant. Each began as an experiment and kept growing until it was something I'd actually use."
+      },
+      {
+        "title": "Measure, then fix",
+        "text": "0.76 IoU on 15k+ images, retrieval under 300 ms, 30% fewer parsing errors. I pick a number, find what hurts it and fix that."
+      }
+    ]
+  },
+  "experience": [
+    {
+      "when": "Apr 2026 to Jul 2026",
+      "title": "AI/ML Intern",
+      "org": "GJ Map Solutions Pvt. Ltd.",
+      "bullets": [
+        "Made SAM, SAM3, Grounding DINO and MobileSAM run fully in the browser by converting them to ONNX, the approach the company chose for its segmentation tools.",
+        "Worked through export, model size and runtime problems until each model gave usable results in ONNX Runtime Web.",
+        "Learned the geospatial side as I went: satellite imagery, segmentation masks and what mapping teams need from them."
+      ],
+      "chips": [
+        "SAM",
+        "SAM3",
+        "Grounding DINO",
+        "MobileSAM",
+        "ONNX",
+        "ONNX Runtime Web",
+        "PyTorch"
+      ]
+    },
+    {
+      "when": "Dec 2025 to Jan 2026",
+      "title": "Machine Learning Trainee",
+      "org": "RARR Technologies Pvt. Ltd.",
+      "bullets": [
+        "Built a hybrid spaCy NER and regex pipeline that parses resumes in 50+ formats. Entity extraction accuracy rose about 20% over the baseline.",
+        "Audited how the rule-based parser failed across those formats. The fixes cut parsing errors by about 30%.",
+        "Prototyped an LLM-augmented extraction layer. In an informal test on 15+ unseen templates it was about 35% more accurate than the rule-based system."
+      ],
+      "chips": [
+        "spaCy",
+        "Regex",
+        "LLMs",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "when": "Aug 2025",
+      "title": "Machine Learning Virtual Intern",
+      "org": "CodeAlpha",
+      "bullets": [
+        "Completed a four-week machine learning internship program (1 to 30 August 2025)."
+      ],
+      "chips": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "agents",
+      "name": "Agentic research assistant",
+      "kind": "LLM agents",
+      "summary": "A multi-agent system that plans a research question, searches the web, analyses what it finds and critiques its own report before streaming it to you. It runs on Groq LLaMA-3 70B and costs nothing to host.",
+      "flow": [
+        "Planner",
+        "Router",
+        "Researcher",
+        "Analyzer",
+        "Critic"
+      ],
+      "bullets": [
+        "A seven-agent LangGraph state machine with function calling for tool use and conversation summaries as memory.",
+        "The Critic scores each draft and triggers a re-summarization loop. I fixed context contamination by passing only the last 3 turns plus a 300-character summary.",
+        "A three-tier search fallback (DuckDuckGo, Tavily, Google scrape) with an optional headless Selenium renderer, tested with pytest.",
+        "Answers arrive in about 3 to 5 seconds, streamed over SSE to a React frontend. Deployed on Render and Vercel."
+      ],
+      "chips": [
+        "LangGraph",
+        "Groq LLaMA-3 70B",
+        "FastAPI",
+        "React",
+        "SSE",
+        "Selenium",
+        "pytest"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "href": "https://research-assistant-olive.vercel.app"
+        },
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/nimishbagwale/research-assistant"
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "name": "Rooftop solar analyzer",
+      "kind": "Computer vision",
+      "summary": "Takes a satellite image of a building and estimates how much solar power its roof could produce. A team project of three, mentored by Mr. Mahakant Sharma (Jan to May 2026).",
+      "flow": [
+        "Satellite image",
+        "UNet segmentation",
+        "Roof features",
+        "Energy estimate"
+      ],
+      "bullets": [
+        "A UNet with an EfficientNet-B3 encoder, validated on 15k+ satellite images. It reaches 0.76 IoU on the test set.",
+        "Fixed normalization and channel mismatch bugs, which cut training failures by about 60% and stabilized convergence.",
+        "A LangGraph agent pipeline automates the whole workflow and reduced manual steps by about 70%."
+      ],
+      "chips": [
+        "PyTorch",
+        "UNet",
+        "EfficientNet-B3",
+        "LangGraph",
+        "OpenCV"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/nimishbagwale/rooftop_solar_analyzer"
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "RAG document assistant",
+      "kind": "Retrieval",
+      "summary": "Ask questions across 100+ documents and get answers grounded in them. Everything runs locally with Ollama, so it works offline and has no API costs.",
+      "flow": [
+        "Documents",
+        "Chunks",
+        "Embeddings",
+        "FAISS search",
+        "Ollama answer"
+      ],
+      "bullets": [
+        "About 10k chunks indexed with sentence-transformer embeddings. FAISS retrieval takes under 300 ms.",
+        "Tuned embeddings and chunking to improve answer relevance by about 25 to 30%. Parallel batching cut preprocessing time by about 40%.",
+        "A FastAPI backend serves multiple concurrent sessions to a React app packaged with Electron."
+      ],
+      "chips": [
+        "FAISS",
+        "Ollama",
+        "sentence-transformers",
+        "FastAPI",
+        "React",
+        "Electron"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/nimishbagwale/rag_document_assistant"
+        }
+      ]
+    },
+    {
+      "id": "flare",
+      "name": "Flare",
+      "kind": "Desktop AI, in progress",
+      "summary": "A companion assistant for Windows that notices what you're doing and answers questions about it. It runs on a local model, and its notifications appear as a soft glow in the corner of the screen.",
+      "flow": [
+        "Watchers",
+        "Local memory",
+        "Local LLM",
+        "Overlay"
+      ],
+      "bullets": [
+        "Watchers track files, running processes, app usage, the clipboard and on-screen text through OCR.",
+        "Built to feel fast and alive: you can talk to it while it works instead of waiting on a long agent chain.",
+        "A Python brain talks over a local WebSocket to a transparent Electron overlay."
+      ],
+      "chips": [
+        "Python",
+        "Ollama",
+        "MySQL",
+        "Electron",
+        "WebSocket",
+        "edge-tts"
+      ],
+      "links": []
+    },
+    {
+      "id": "gestura",
+      "name": "Gestura",
+      "kind": "Computer vision",
+      "summary": "A multimodal assistant that controls a computer hands-free with gestures and voice. It learns your habits, so repeated tasks get faster.",
+      "flow": [
+        "Webcam",
+        "Hand tracking",
+        "Gesture engine",
+        "System action"
+      ],
+      "bullets": [
+        "Real-time hand tracking through the webcam, with custom gestures and command mappings.",
+        "Voice commands for system actions and launching apps.",
+        "Air-writing: type by drawing letters in the air with your finger."
+      ],
+      "chips": [
+        "Python",
+        "OpenCV",
+        "MediaPipe",
+        "PyAutoGUI",
+        "SpeechRecognition"
+      ],
+      "links": []
+    },
+    {
+      "id": "axon",
+      "name": "Axon",
+      "kind": "NLP",
+      "summary": "A desktop email assistant that reads your inbox, summarises each message and drafts replies. It runs interactively or fully automated.",
+      "flow": [
+        "Gmail inbox",
+        "Classify",
+        "Summarise",
+        "Draft reply"
+      ],
+      "bullets": [
+        "Classifies intent, sentiment and importance, and analyses whole threads including attachments.",
+        "Writes context-aware replies and stores processed mail in MySQL."
+      ],
+      "chips": [
+        "Python",
+        "Gmail API",
+        "Transformers",
+        "MySQL",
+        "Electron"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/nimishbagwale/AI-Email-Assistant"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "name": "Amazon review analyzer",
+      "kind": "NLP",
+      "summary": "A command-line tool that rates the sentiment of Amazon product reviews. It compares a rule-based model (VADER) with a deep learning model (RoBERTa) on the same data.",
+      "flow": [
+        "Reviews",
+        "VADER and RoBERTa",
+        "Compare",
+        "CSV and charts"
+      ],
+      "bullets": [
+        "Analyses a full dataset or a single review, and filters by positive, neutral or negative.",
+        "Exploratory analysis visualised with Matplotlib and seaborn, tuned for large datasets."
+      ],
+      "chips": [
+        "pandas",
+        "NLTK",
+        "Transformers",
+        "Matplotlib",
+        "seaborn"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/nimishbagwale/Amazon-Review-Analyzer"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "LLM and agents",
+      "color": "red",
+      "items": [
+        "LangGraph",
+        "LangChain",
+        "Multi-agent orchestration",
+        "RAG",
+        "FAISS",
+        "ChromaDB",
+        "Embedding models",
+        "Function calling",
+        "Prompt engineering",
+        "Ollama"
+      ]
+    },
+    {
+      "group": "Computer vision",
+      "color": "sea",
+      "items": [
+        "Image segmentation",
+        "Object detection",
+        "SAM and SAM3",
+        "Grounding DINO",
+        "MobileSAM",
+        "UNet",
+        "EfficientNet",
+        "YOLOv8",
+        "Faster R-CNN",
+        "OpenCV"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "color": "forest",
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "Hugging Face Transformers",
+        "sentence-transformers",
+        "Transfer learning",
+        "spaCy",
+        "NLTK"
+      ]
+    },
+    {
+      "group": "Backend and deploy",
+      "color": "stone",
+      "items": [
+        "FastAPI",
+        "Flask",
+        "REST APIs",
+        "SSE streaming",
+        "ONNX and ONNX Runtime Web",
+        "React",
+        "Electron",
+        "PostgreSQL",
+        "MySQL",
+        "Render",
+        "Vercel",
+        "AWS fundamentals",
+        "Git",
+        "Linux"
+      ]
+    },
+    {
+      "group": "Languages",
+      "color": "sand",
+      "items": [
+        "Python",
+        "C",
+        "C++",
+        "Java",
+        "SQL",
+        "JavaScript"
+      ]
+    }
+  ],
+  "education": {
+    "cgpa": 8.75,
+    "degree": "B.Tech in Computer Science and Engineering",
+    "school": "Jaypee University of Engineering and Technology, Guna",
+    "when": "Aug 2023 to May 2027",
+    "coursework": [
+      "Machine learning",
+      "Deep learning",
+      "Computer vision",
+      "NLP",
+      "Data structures and algorithms",
+      "Probability and statistics",
+      "DBMS"
+    ],
+    "earlier": [
+      {
+        "when": "2023",
+        "title": "Class 12, CBSE (PCM)",
+        "school": "Kalka Public School, Faridabad",
+        "grade": "86%"
+      },
+      {
+        "when": "2021",
+        "title": "Class 10, CBSE",
+        "school": "Kalka Public School, Faridabad",
+        "grade": "82.3%"
+      }
+    ],
+    "leadership": [
+      {
+        "when": "First year",
+        "title": "Stage performances in drama acts"
+      },
+      {
+        "when": "Aug 2023 to Sep 2024",
+        "title": "Coordinator, BOTNET club, JUET"
+      },
+      {
+        "when": "Sep 2024 to May 2025",
+        "title": "Coordinator, AR-VR club, JUET"
+      },
+      {
+        "when": "Current",
+        "title": "Chairperson, GeeksforGeeks club, JUET"
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "title": "Deep Learning A-Z 2025",
+      "issuer": "Udemy, 22.5 hours, Jun 2025",
+      "image": "/certs/deep-learning.webp",
+      "w": 1000,
+      "h": 744,
+      "alt": "Udemy certificate for Deep Learning A-Z 2025"
+    },
+    {
+      "title": "AWS Academy Cloud Foundations",
+      "issuer": "AWS Academy, 20 hours, Mar 2026",
+      "image": "/certs/aws.webp",
+      "w": 1000,
+      "h": 772,
+      "alt": "AWS Academy Cloud Foundations certificate"
+    },
+    {
+      "title": "Exploratory Data Analysis for ML",
+      "issuer": "IBM on Coursera, Jul 2025",
+      "image": "/certs/ibm-eda.webp",
+      "w": 1000,
+      "h": 773,
+      "alt": "Coursera certificate from IBM for Exploratory Data Analysis for Machine Learning"
+    },
+    {
+      "title": "Data Analytics job simulation",
+      "issuer": "Deloitte on Forage, Feb 2026",
+      "image": "/certs/deloitte.webp",
+      "w": 977,
+      "h": 707,
+      "alt": "Forage certificate for the Deloitte Data Analytics Job Simulation"
+    },
+    {
+      "title": "Claude Code in Action",
+      "issuer": "Anthropic, Mar 2026",
+      "image": "/certs/claude-code.webp",
+      "w": 1000,
+      "h": 773,
+      "alt": "Anthropic certificate for Claude Code in Action"
+    },
+    {
+      "title": "Model Context Protocol",
+      "issuer": "Anthropic, Mar 2026",
+      "image": "/certs/mcp.webp",
+      "w": 1000,
+      "h": 773,
+      "alt": "Anthropic certificate for Introduction to Model Context Protocol"
+    }
+  ],
+  "alsoCompleted": [
+    {
+      "title": "Also completed",
+      "text": "Machine Learning Foundation, NLP Foundation and Explore Machine Learning using Python (Infosys Springboard); Introduction to Agent Skills (Anthropic)"
+    },
+    {
+      "title": "HackerRank",
+      "text": "Problem Solving, Python and SQL (Basic), June 2024"
+    }
+  ],
+  "beyond": [
+    {
+      "word": "Blender",
+      "note": "Small 3D scenes. The sign on the sushi shop reads 私の寿司, \"my sushi\"."
+    },
+    {
+      "word": "Guitar",
+      "note": "To unwind after long debugging sessions."
+    },
+    {
+      "word": "Photography",
+      "note": "Street and travel shots, usually on a phone."
+    },
+    {
+      "word": "Sketching",
+      "note": "Pencil sketches, slowly getting better."
+    }
+  ],
+  "contact": {
+    "title": "Let's build something.",
+    "lead": "I'm looking for AI/ML engineering roles and internships. Email is the quickest way to reach me."
+  }
+}

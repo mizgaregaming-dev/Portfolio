@@ -1,0 +1,100 @@
+/* Frame: grid, bar, cursor, intro, section shell */
+
+.wrap { padding-inline: var(--gutter); }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+main { position: relative; z-index: 1; }
+
+/* ---- Bar --------------------------------------------------------------- */
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  padding: 1rem var(--gutter); color: var(--ink); background: rgb(235 234 229 / 0.92); transition: color 0.3s, background-color 0.3s;
+}
+.bar.is-dark { color: var(--lcd-text); background: rgb(20 20 19 / 0.92); }
+.bar__name { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; position: relative; z-index: 2; }
+.bar__nav ul { display: flex; gap: 0.25rem 1.6rem; }
+.bar__nav a {
+  display: inline-block; padding: 0.1rem 0; font-size: 0.95rem; font-weight: 600;
+  text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.3s;
+}
+.bar__nav a:hover { border-color: currentColor; }
+.bar__nav a[aria-current="true"] { border-color: var(--red); }
+.bar__toggle {
+  display: none; position: relative; z-index: 2; padding: 0.35rem 0.9rem; background: transparent;
+  border: 2px solid currentColor; border-radius: 999px; font-weight: 700;
+}
+.progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 70; height: 3px; background: var(--red);
+  transform: scaleX(0); transform-origin: left;
+}
+
+/* ---- Cursor ------------------------------------------------------------ */
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 400; display: none; place-items: center;
+  width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 50%;
+  background: var(--red); color: var(--ink); font-size: 0.85rem; font-weight: 700;
+  pointer-events: none; opacity: 0;
+  transition: width 0.4s var(--ease), height 0.4s var(--ease), margin 0.4s var(--ease), opacity 0.3s, background-color 0.3s;
+}
+.cursor.is-on { opacity: 1; }
+.cursor.is-big { width: 5.5rem; height: 5.5rem; margin: -2.75rem 0 0 -2.75rem; }
+.cursor.on-dark { background: var(--red); }
+.cursor.on-red { background: var(--ink); color: var(--bg); }
+.cursor span { opacity: 0; transition: opacity 0.2s; }
+.cursor.is-big span { opacity: 1; transition-delay: 0.15s; }
+.has-cursor .cursor { display: grid; }
+.has-cursor [data-cursor-text], .has-cursor [data-cursor-text] * { cursor: none; }
+
+/* ---- Intro ------------------------------------------------------------- */
+.intro {
+  position: fixed; inset: 0; z-index: 500; display: grid; place-items: center;
+  background: var(--lcd); color: var(--lcd-text);
+}
+.intro__frame { position: relative; width: min(58vh, 82vw); aspect-ratio: 1; }
+.intro__count {
+  position: absolute; left: var(--gutter); bottom: var(--gutter);
+  font-size: clamp(4rem, 14vw, 12rem); font-weight: 800; letter-spacing: -0.07em; line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.intro__label { position: absolute; right: var(--gutter); bottom: var(--gutter); max-width: 16rem; text-align: right; font-weight: 600; line-height: 1.3; }
+.intro__skip {
+  position: absolute; top: var(--gutter); right: var(--gutter); padding: 0.4rem 1rem; background: transparent;
+  border: 2px solid currentColor; border-radius: 999px; color: inherit; font-weight: 700;
+}
+.intro__skip:hover { background: var(--lcd-text); color: var(--lcd); }
+
+/* ---- Section shell ----------------------------------------------------- */
+.sec { position: relative; padding-block: clamp(4rem, 9vw, 9rem); }
+.sec--dark { background: var(--lcd); color: var(--lcd-text); }
+
+.sec__head { position: relative; padding-top: 0.9rem; margin-bottom: clamp(2rem, 5vw, 4.5rem); }
+.sec__head::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: currentColor;
+  transform-origin: left;
+}
+.label { grid-column: 1 / span 6; font-size: 1rem; font-weight: 700; }
+
+.shape-caption {
+  position: fixed; right: var(--gutter); bottom: 1.1rem; z-index: 55; margin: 0;
+  color: var(--mute); font-size: 0.9rem; font-weight: 600; transition: opacity 0.4s; pointer-events: none;
+}
+.shape-caption.is-swapping { opacity: 0; }
+.shape-caption.is-dark { color: var(--mute-dark); }
+
+.cloud { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+
+@media (max-width: 52rem) {
+  .bar__toggle { display: inline-flex; }
+  .bar__nav {
+    position: fixed; inset: 0; z-index: 1; display: flex; align-items: flex-end;
+    padding: 6rem var(--gutter) 2.5rem; background: var(--lcd); color: var(--lcd-text);
+    clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path 0.7s var(--ease-io), visibility 0s 0.7s;
+  }
+  .bar__nav.is-open { clip-path: inset(0); visibility: visible; transition: clip-path 0.7s var(--ease-io); }
+  .bar.is-menu { color: var(--lcd-text); }
+  .bar__nav ul { flex-direction: column; gap: 0; }
+  .bar__nav a { font-size: clamp(2.6rem, 14vw, 4.5rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; }
+  .label { grid-column: 1 / -1; }
+}

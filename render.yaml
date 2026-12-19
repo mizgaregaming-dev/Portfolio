@@ -1,0 +1,35 @@
+# Render Blueprint: New > Blueprint > pick this repo. Secrets are asked for in the dashboard.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ADMIN_TOTP_SECRET
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TOKEN_MINUTES
+        value: "120"
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: ENABLE_DOCS
+        value: "0"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_TO
+        sync: false
