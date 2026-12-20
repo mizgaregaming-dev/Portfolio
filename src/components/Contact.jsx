@@ -25,7 +25,7 @@ export default function Contact({ profile, contact }) {
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data), signal: AbortSignal.timeout(8000),
+        body: JSON.stringify(data), signal: AbortSignal.timeout(25000),
       });
       const out = await res.json();
       if (!res.ok || out.status !== 'success') throw new Error(out.error || 'The mail server rejected the message.');

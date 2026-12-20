@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useContent } from './hooks/useContent.js';
-import { gsap, initSmooth, lockScroll, ScrollTrigger, reduceMotion } from './lib/motion.js';
+import { gsap, initSmooth, lockScroll, ScrollTrigger, reduceMotion, getLenis } from './lib/motion.js';
 import Intro from './components/Intro.jsx';
 import Bar from './components/Bar.jsx';
 import Cursor from './components/Cursor.jsx';
@@ -22,6 +22,13 @@ import FX from './components/FX.jsx';
 export default function App() {
   const c = useContent();
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const save = () => { try { sessionStorage.setItem('nb-scroll', String(window.scrollY)); } catch (e) { /* ignore */ } };
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, []);
 
   useEffect(() => {
     initSmooth();
@@ -50,7 +57,20 @@ export default function App() {
     return () => { clearTimeout(t); ro.disconnect(); };
   }, []);
 
-  const done = useCallback(() => { lockScroll(false); setReady(true); setTimeout(() => ScrollTrigger.refresh(), 100); }, []);
+  const done = useCallback(() => {
+    lockScroll(false);
+    setReady(true);
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+      let y = 0;
+      try { y = Number(sessionStorage.getItem('nb-scroll')) || 0; } catch (e) { /* ignore */ }
+      if (y > 0) {
+        const l = getLenis();
+        if (l) l.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+        ScrollTrigger.refresh();
+      }
+    }, 700);
+  }, []);
 
   /* magnetic buttons */
   useEffect(() => {

@@ -1,5 +1,6 @@
 """Passwords, one-time codes, rate limits and client addresses."""
 import base64
+import ipaddress
 import hashlib
 import hmac
 import struct
@@ -90,8 +91,19 @@ def count_recent(key: str, window: int) -> int:
     return len(q)
 
 
+def _internal(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr)
+    except ValueError:
+        return False
+    return ip.is_private or ip.is_loopback or ip.is_link_local
+
+
 def client_ip(request: Request) -> str:
     fwd = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    # The host's own internal hops (10.x, 172.16.x ...) are never the visitor: drop them from the right.
+    while fwd and _internal(fwd[-1]):
+        fwd.pop()
     hops = config.TRUSTED_PROXY_HOPS
     if hops > 0 and len(fwd) >= hops:
         return fwd[-hops]

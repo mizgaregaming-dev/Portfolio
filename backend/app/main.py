@@ -185,7 +185,7 @@ async def login(body: Login, request: Request, db: Session = Depends(get_db)):
     ok = verify_totp(body.code) and ok  # always evaluate both so timing does not reveal which was wrong
     if not ok:
         limited("login-fail", 10**9, 900)
-        log.warning("failed admin login from %s", ip)
+        log.warning("failed admin login from %s (forwarded chain: %s)", ip, request.headers.get("x-forwarded-for", "-"))
         raise HTTPException(401, "Wrong password or code." if config.ADMIN_TOTP_SECRET else "Wrong password.")
     return {"token": issue_token(db, ip), "minutes": config.TOKEN_MINUTES}
 
