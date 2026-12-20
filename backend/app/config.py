@@ -43,6 +43,8 @@ SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASS = os.getenv("SMTP_PASS", "")
 MAIL_TO = os.getenv("MAIL_TO") or SMTP_USER
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+MAIL_FROM = os.getenv("MAIL_FROM", "Portfolio <onboarding@resend.dev>")
 
 MAX_BODY_BYTES = 12 * 1024 * 1024
 MAX_JSON_BODY_BYTES = 1_200_000
