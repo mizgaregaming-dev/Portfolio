@@ -4,6 +4,7 @@ import io
 import json
 import logging
 import re
+import threading
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
@@ -416,7 +417,8 @@ def contact(body: Contact, request: Request, tasks: BackgroundTasks, db: Session
     if old:
         db.execute(delete(Message).where(Message.id.in_(old)))
         db.commit()
-    tasks.add_task(deliver, row.id, **f)
+    # Own thread: the reply must not wait for the mail provider (BackgroundTasks can hold the response open behind middleware).
+    threading.Thread(target=deliver, args=(row.id,), kwargs=f, daemon=True).start()
     return {"status": "success"}
 
 
