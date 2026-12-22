@@ -255,7 +255,7 @@ def validate_content(data: Any) -> dict:
     return data
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])  # HEAD lets uptime pingers skip the body
 def health():
     return {"ok": True}
 
